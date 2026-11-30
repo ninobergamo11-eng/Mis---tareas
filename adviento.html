@@ -60,7 +60,7 @@ h1 svg{width:.62em;height:.62em;vertical-align:.04em;margin-left:.12em;fill:var(
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--paperink);padding:12px 20px;border-radius:14px;font-weight:800;box-shadow:0 10px 30px #0007;transition:.3s;pointer-events:none;z-index:9;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast small{display:block;font-weight:600;color:#8a6a82;font-variant-numeric:tabular-nums}
-dialog{border:0;padding:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--paperink)}
+dialog{border:0;padding:0;background:transparent;max-height:calc(100svh - 32px);overflow:auto;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--paperink)}
 dialog::backdrop{background:#1a0a1fcc;backdrop-filter:blur(3px)}
 dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
@@ -68,7 +68,7 @@ dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
 .card .day{font-weight:800;color:var(--red);font-size:14px}
 .card h3{font:400 30px/1.1 'DM Serif Display',serif;margin:4px 0 12px;letter-spacing:-.01em}
 .card p{margin:0 0 12px;font-size:17px;white-space:pre-line}
-.card img{display:block;width:100%;border-radius:14px;margin:4px 0 14px;border:6px solid #fff;box-shadow:0 4px 14px #0002;transform:rotate(-1.5deg)}
+.card img{display:block;width:100%;max-height:52vh;object-fit:cover;border-radius:14px;margin:4px 0 14px;border:6px solid #fff;box-shadow:0 4px 14px #0002;transform:rotate(-1.5deg)}
 .card .art{width:120px;height:120px;margin:0 auto 6px;display:block}
 .card.vale{background:var(--paper);border:2px dashed var(--red);box-shadow:0 0 0 8px var(--paper);margin:8px}
 .card.vale .art{width:90px;height:90px}
@@ -110,44 +110,44 @@ dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
 /* ===================== PERSONALIZÁ ACÁ ===================== */
 const CONFIG = {
   para: "Para vos, mi amor",   // texto debajo del título
-  firma: "Te amo, yo",         // firma al pie de cada sorpresa
+  firma: "Te amo, Valen",         // firma al pie de cada sorpresa
   anio: 2026
 };
 /* Una sorpresa por día (1 al 31). Tipos: "mensaje", "vale", "cancion", "reto".
    Cualquiera puede llevar foto: "fotos/dia3.jpg" (subí la imagen junto a este archivo)
    y las canciones llevan link (Spotify o YouTube). */
 const DIAS = [
-  {tipo:"mensaje", titulo:"Empezamos", texto:"Bienvenida a nuestro diciembre.\n31 puertitas, una por día, todas pensadas para vos.\nNo hagas trampa."},
+  {tipo:"mensaje", titulo:"Empezamos", foto:"fotos/01.jpg", texto:"Bienvenida a nuestro diciembre.\n31 puertitas, una por día, todas pensadas para vos.\nNo hagas trampa."},
   {tipo:"vale", titulo:"Vale por una cena", texto:"Vos elegís el lugar, yo invito. Postre incluido, obvio."},
   {tipo:"cancion", titulo:"Una canción para hoy", texto:"Escuchala pensando en mí.", cancion:"Perfect – Ed Sheeran", link:"https://open.spotify.com/search/Perfect%20Ed%20Sheeran"},
-  {tipo:"mensaje", titulo:"Tres cosas", texto:"Tres cosas que me encantan de vos:\nCómo te reís.\nCómo me mirás cuando no me doy cuenta.\nQue con vos todo es más fácil."},
+  {tipo:"mensaje", titulo:"Tres cosas", foto:"fotos/03.jpg", texto:"Tres cosas que me encantan de vos:\nCómo te reís.\nCómo me mirás cuando no me doy cuenta.\nQue con vos todo es más fácil."},
   {tipo:"vale", titulo:"Vale por un masaje", texto:"Treinta minutos, sin apuro y sin quejarme de que me cansé."},
   {tipo:"reto", titulo:"Reto del día", texto:"Sacarnos una foto juntos con algo navideño puesto. Gorro, vincha o lo que haya."},
-  {tipo:"mensaje", titulo:"¿Te acordás?", texto:"¿Te acordás de nuestra primera cita?\nHoy contame qué te acordás vos, y yo te cuento lo mío."},
+  {tipo:"mensaje", titulo:"¿Te acordás?", foto:"fotos/05.jpg", texto:"¿Te acordás de este paseo?\nHoy contame tu momento favorito de ese día, y yo te cuento el mío."},
   {tipo:"vale", titulo:"Vale por una peli", texto:"La que vos quieras, aunque sea la décima vez que la vemos. Pochoclos a cargo mío."},
-  {tipo:"mensaje", titulo:"Un dato", texto:"Pienso en vos muchas más veces por día de las que te digo."},
+  {tipo:"mensaje", titulo:"Un dato", foto:"fotos/02.jpg", texto:"Pienso en vos muchas más veces por día de las que te digo."},
   {tipo:"cancion", titulo:"Para bailar", texto:"Esta va para bailar en la cocina, aunque no sepamos.", cancion:"Bailando – Enrique Iglesias", link:"https://open.spotify.com/search/Bailando%20Enrique%20Iglesias"},
   {tipo:"vale", titulo:"Desayuno en la cama", texto:"Un domingo a elección. Café, medialunas y nada de levantarse temprano."},
   {tipo:"reto", titulo:"Reto del día", texto:"Escribamos cada uno tres deseos para el año que viene juntos. Los leemos el 31."},
-  {tipo:"mensaje", titulo:"Gracias", texto:"Gracias por bancarme en los días malos y hacer mejores los buenos."},
+  {tipo:"mensaje", titulo:"Gracias", foto:"fotos/08.jpg", texto:"Gracias por bancarme en los días malos y hacer mejores los buenos."},
   {tipo:"vale", titulo:"Abrazo infinito", texto:"Canjeable en cualquier momento, todas las veces que quieras. No vence."},
-  {tipo:"mensaje", titulo:"Mitad de camino", texto:"Ya vamos por la mitad.\nY todavía me quedan un montón de cosas para decirte."},
+  {tipo:"mensaje", titulo:"Mitad de camino", foto:"fotos/09.jpg", texto:"Ya vamos por la mitad.\nY todavía me quedan un montón de cosas para decirte."},
   {tipo:"vale", titulo:"Vos elegís el plan", texto:"Un día entero donde vos decidís todo. Yo digo que sí a todo."},
   {tipo:"cancion", titulo:"Para escuchar juntos", texto:"Ponela cuando estemos los dos, bien cerquita.", cancion:"Te esperaba – Carlos Rivera", link:"https://open.spotify.com/search/Te%20esperaba%20Carlos%20Rivera"},
   {tipo:"reto", titulo:"Reto del día", texto:"Mandame un audio contándome tu recuerdo favorito de este año."},
-  {tipo:"mensaje", titulo:"Lo que admiro", texto:"Admiro lo fuerte que sos, aunque a veces no lo veas."},
+  {tipo:"mensaje", titulo:"Lo que admiro", foto:"fotos/10.jpg", texto:"Admiro lo fuerte que sos, aunque a veces no lo veas."},
   {tipo:"vale", titulo:"Vale por un helado", texto:"Del sabor que quieras, del tamaño que quieras. Hace calor, se justifica."},
-  {tipo:"mensaje", titulo:"Una promesa", texto:"Prometo seguir sorprendiéndote, aunque sea con cosas chiquitas."},
+  {tipo:"mensaje", titulo:"Una promesa", foto:"fotos/04.jpg", texto:"Prometo seguir sorprendiéndote, aunque sea con cosas chiquitas."},
   {tipo:"reto", titulo:"Reto del día", texto:"Armemos el árbol (o una ramita) juntos con música navideña de fondo."},
   {tipo:"vale", titulo:"Vale por una cita sorpresa", texto:"Yo organizo todo. Vos solo tenés que estar lista."},
-  {tipo:"mensaje", titulo:"Nochebuena", texto:"Esta noche quiero brindar por vos.\nPor todo lo que fuimos este año y por todo lo que nos falta.\nSos mi lugar favorito."},
+  {tipo:"mensaje", titulo:"Nochebuena", foto:"fotos/07.jpg", texto:"Esta noche quiero brindar por vos.\nPor todo lo que fuimos este año y por todo lo que nos falta.\nSos mi lugar favorito."},
   {tipo:"vale", titulo:"¡Feliz Navidad!", texto:"Vale por un regalo sorpresa.\nPedímelo en persona."},
   {tipo:"mensaje", titulo:"Después de Navidad", texto:"La mejor parte de las fiestas es pasarlas con vos."},
   {tipo:"vale", titulo:"Vale por un día sin celular", texto:"Solo vos y yo. Nada de pantallas, mucho de charla."},
   {tipo:"cancion", titulo:"Para el auto", texto:"Esta para cantar a los gritos la próxima vez que salgamos.", cancion:"Mi persona favorita – Alejandro Sanz", link:"https://open.spotify.com/search/Mi%20persona%20favorita%20Alejandro%20Sanz"},
   {tipo:"reto", titulo:"Reto del día", texto:"Elegí una foto nuestra de este año y contame por qué es tu favorita."},
   {tipo:"mensaje", titulo:"Casi termina", texto:"Gracias por este año.\nNo me imagino uno mejor al lado de otra persona."},
-  {tipo:"mensaje", titulo:"Por muchos diciembres más", texto:"Llegaste a la última puertita.\nLeamos los deseos del día 12 y brindemos.\nTe elegiría todos los años."}
+  {tipo:"mensaje", titulo:"Por muchos diciembres más", foto:"fotos/06.jpg", texto:"Llegaste a la última puertita.\nLeamos los deseos del día 12 y brindemos.\nTe elegiría todos los años."}
 ];
 /* =========================================================== */
 
