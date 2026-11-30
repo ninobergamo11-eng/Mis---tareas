@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Nuestro diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender: a gift for one person
+   IDEA a paper advent calendar laid out as the real December, with little doors that open one per day
+   PICTURE the 31-door calendar itself, full width under the title
+   COLOUR night plum ground, rose doors, cherry red accent, warm gold for today
+   TYPE DM Serif Display + Nunito
+   LAYOUT title and countdown on top, calendar beneath; same on phone, 7 columns shrink */
+:root{color-scheme:dark;--bg:#2a1430;--bg2:#3a1c40;--ink:#fbeef2;--soft:#d9b9c6;--rose:#f4a7bf;--rose2:#e98aa8;--red:#d93a5b;--gold:#f4c86a;--paper:#fff6f8;--paperink:#3a1c40;--line:#4c2954}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1430}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#55285e 0,transparent 60%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+.wrap{max-width:620px;margin:0 auto;padding-block:clamp(22px,4vw,48px) 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+.lights{position:fixed;top:0;left:0;right:0;height:46px;pointer-events:none;z-index:0}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+header{margin-top:22px}
+h1{font:400 clamp(38px,9vw,54px)/1.05 'DM Serif Display',serif;letter-spacing:-.02em;margin:0}
+h1 svg{width:.62em;height:.62em;vertical-align:.04em;margin-left:.12em;fill:var(--red)}
+.para{color:var(--soft);margin:6px 0 0;font-size:17px}
+.status{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 20px}
+.next{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.next b{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.count{color:var(--soft);font-size:15px}
+.cal{background:var(--paper);color:var(--paperink);border-radius:22px;padding:clamp(10px,3vw,20px);box-shadow:0 0 0 6px var(--red),0 0 0 7px #ffffff33,0 18px 40px #0006}
+.cal h2{margin:0 0 10px;text-align:center;font:400 22px/1.1 'DM Serif Display',serif;color:var(--red)}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.6vw,10px)}
+.wd{margin-bottom:6px}
+.wd span{text-align:center;font-size:13px;font-weight:800;color:#9a7a92}
+.door{position:relative;aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;perspective:400px;font:inherit}
+.door .back,.door .front{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center}
+.door .back{background:#f2dce4;box-shadow:inset 0 2px 6px #0002}
+.door .back svg{width:58%;height:58%}
+.door .front{transform-origin:left center;transition:transform .6s cubic-bezier(.3,.7,.3,1);background:var(--c,var(--rose));box-shadow:inset 0 -3px 0 #0002,inset 0 0 0 2px #ffffff55;color:#fff}
+.door .front svg{position:absolute;width:74%;height:74%;opacity:.28;fill:#fff}
+.door .n{position:relative;font:800 clamp(15px,4.4vw,22px)/1 Nunito,sans-serif;text-shadow:0 1px 0 #0003}
+.door .lock{position:absolute;right:4px;bottom:3px;width:clamp(11px,3vw,15px);height:clamp(11px,3vw,15px);fill:#fff;opacity:.85}
+.door.locked .front{filter:saturate(.45) brightness(.92)}
+.door.today .front{background:var(--gold);color:var(--paperink);box-shadow:inset 0 -3px 0 #0002,0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.door.today .n{text-shadow:none}
+.door.today{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.door.open .front{transform:rotateY(-105deg)}
+.door:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+.door:hover:not(.locked) .front{transform:rotateY(-14deg)}
+.door.open:hover .front{transform:rotateY(-105deg)}
+.blank{aspect-ratio:1}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--paperink);padding:12px 20px;border-radius:14px;font-weight:800;box-shadow:0 10px 30px #0007;transition:.3s;pointer-events:none;z-index:9;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;font-weight:600;color:#8a6a82;font-variant-numeric:tabular-nums}
+dialog{border:0;padding:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--paperink)}
+dialog::backdrop{background:#1a0a1fcc;backdrop-filter:blur(3px)}
+dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.card{background:var(--paper);border-radius:22px;padding:26px 24px 22px;position:relative;text-align:center}
+.card .day{font-weight:800;color:var(--red);font-size:14px}
+.card h3{font:400 30px/1.1 'DM Serif Display',serif;margin:4px 0 12px;letter-spacing:-.01em}
+.card p{margin:0 0 12px;font-size:17px;white-space:pre-line}
+.card img{display:block;width:100%;border-radius:14px;margin:4px 0 14px;border:6px solid #fff;box-shadow:0 4px 14px #0002;transform:rotate(-1.5deg)}
+.card .art{width:120px;height:120px;margin:0 auto 6px;display:block}
+.card.vale{background:var(--paper);border:2px dashed var(--red);box-shadow:0 0 0 8px var(--paper);margin:8px}
+.card.vale .art{width:90px;height:90px}
+.card.cancion .art{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.firma{font-family:'DM Serif Display',serif;font-size:19px;color:var(--red);margin-top:4px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font:800 15px Nunito,sans-serif;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.btn.ghost{background:#f0dbe3;color:var(--paperink)}
+.btn.done{background:#5c9a6b}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;font-size:26px;color:#9a7a92;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.snow,.door.today,.card.cancion .art{animation:none!important}.snow{display:none}dialog[open] .card{animation:none}}
+</style>
+</head>
+<body>
+<svg class="lights" id="lights" aria-hidden="true"></svg>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>Nuestro diciembre<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></h1>
+    <p class="para" id="para"></p>
+  </header>
+  <div class="status">
+    <div class="next" id="next"></div>
+    <div class="count" id="count"></div>
+  </div>
+  <section class="cal" aria-label="Calendario de adviento">
+    <h2 id="mes"></h2>
+    <div class="wd"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <p class="hint">Cada día se abre una puertita nueva. No vale espiar las que siguen.</p>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="dlg"><div class="card" id="card"></div></dialog>
+
+<script>
+{
+/* ===================== PERSONALIZÁ ACÁ ===================== */
+const CONFIG = {
+  para: "Para vos, mi amor",   // texto debajo del título
+  firma: "Te amo, yo",         // firma al pie de cada sorpresa
+  anio: 2026
+};
+/* Una sorpresa por día (1 al 31). Tipos: "mensaje", "vale", "cancion", "reto".
+   Cualquiera puede llevar foto: "fotos/dia3.jpg" (subí la imagen junto a este archivo)
+   y las canciones llevan link (Spotify o YouTube). */
+const DIAS = [
+  {tipo:"mensaje", titulo:"Empezamos", texto:"Bienvenida a nuestro diciembre.\n31 puertitas, una por día, todas pensadas para vos.\nNo hagas trampa."},
+  {tipo:"vale", titulo:"Vale por una cena", texto:"Vos elegís el lugar, yo invito. Postre incluido, obvio."},
+  {tipo:"cancion", titulo:"Una canción para hoy", texto:"Escuchala pensando en mí.", cancion:"Perfect – Ed Sheeran", link:"https://open.spotify.com/search/Perfect%20Ed%20Sheeran"},
+  {tipo:"mensaje", titulo:"Tres cosas", texto:"Tres cosas que me encantan de vos:\nCómo te reís.\nCómo me mirás cuando no me doy cuenta.\nQue con vos todo es más fácil."},
+  {tipo:"vale", titulo:"Vale por un masaje", texto:"Treinta minutos, sin apuro y sin quejarme de que me cansé."},
+  {tipo:"reto", titulo:"Reto del día", texto:"Sacarnos una foto juntos con algo navideño puesto. Gorro, vincha o lo que haya."},
+  {tipo:"mensaje", titulo:"¿Te acordás?", texto:"¿Te acordás de nuestra primera cita?\nHoy contame qué te acordás vos, y yo te cuento lo mío."},
+  {tipo:"vale", titulo:"Vale por una peli", texto:"La que vos quieras, aunque sea la décima vez que la vemos. Pochoclos a cargo mío."},
+  {tipo:"mensaje", titulo:"Un dato", texto:"Pienso en vos muchas más veces por día de las que te digo."},
+  {tipo:"cancion", titulo:"Para bailar", texto:"Esta va para bailar en la cocina, aunque no sepamos.", cancion:"Bailando – Enrique Iglesias", link:"https://open.spotify.com/search/Bailando%20Enrique%20Iglesias"},
+  {tipo:"vale", titulo:"Desayuno en la cama", texto:"Un domingo a elección. Café, medialunas y nada de levantarse temprano."},
+  {tipo:"reto", titulo:"Reto del día", texto:"Escribamos cada uno tres deseos para el año que viene juntos. Los leemos el 31."},
+  {tipo:"mensaje", titulo:"Gracias", texto:"Gracias por bancarme en los días malos y hacer mejores los buenos."},
+  {tipo:"vale", titulo:"Abrazo infinito", texto:"Canjeable en cualquier momento, todas las veces que quieras. No vence."},
+  {tipo:"mensaje", titulo:"Mitad de camino", texto:"Ya vamos por la mitad.\nY todavía me quedan un montón de cosas para decirte."},
+  {tipo:"vale", titulo:"Vos elegís el plan", texto:"Un día entero donde vos decidís todo. Yo digo que sí a todo."},
+  {tipo:"cancion", titulo:"La nuestra", texto:"Cambiá esta por la canción de ustedes.", cancion:"La canción de ustedes", link:"https://open.spotify.com/"},
+  {tipo:"reto", titulo:"Reto del día", texto:"Mandame un audio contándome tu recuerdo favorito de este año."},
+  {tipo:"mensaje", titulo:"Lo que admiro", texto:"Admiro lo fuerte que sos, aunque a veces no lo veas."},
+  {tipo:"vale", titulo:"Vale por un helado", texto:"Del sabor que quieras, del tamaño que quieras. Hace calor, se justifica."},
+  {tipo:"mensaje", titulo:"Una promesa", texto:"Prometo seguir sorprendiéndote, aunque sea con cosas chiquitas."},
+  {tipo:"reto", titulo:"Reto del día", texto:"Armemos el árbol (o una ramita) juntos con música navideña de fondo."},
+  {tipo:"vale", titulo:"Vale por una cita sorpresa", texto:"Yo organizo todo. Vos solo tenés que estar lista."},
+  {tipo:"mensaje", titulo:"Nochebuena", texto:"Esta noche quiero brindar por vos.\nPor todo lo que fuimos este año y por todo lo que nos falta.\nSos mi lugar favorito."},
+  {tipo:"vale", titulo:"¡Feliz Navidad!", texto:"Vale por un regalo sorpresa.\nPedímelo en persona."},
+  {tipo:"mensaje", titulo:"Después de Navidad", texto:"La mejor parte de las fiestas es pasarlas con vos."},
+  {tipo:"vale", titulo:"Vale por un día sin celular", texto:"Solo vos y yo. Nada de pantallas, mucho de charla."},
+  {tipo:"cancion", titulo:"Para el auto", texto:"Esta para cantar a los gritos la próxima vez que salgamos.", cancion:"Mi persona favorita – Alejandro Sanz", link:"https://open.spotify.com/search/Mi%20persona%20favorita%20Alejandro%20Sanz"},
+  {tipo:"reto", titulo:"Reto del día", texto:"Elegí una foto nuestra de este año y contame por qué es tu favorita."},
+  {tipo:"mensaje", titulo:"Casi termina", texto:"Gracias por este año.\nNo me imagino uno mejor al lado de otra persona."},
+  {tipo:"mensaje", titulo:"Por muchos diciembres más", texto:"Llegaste a la última puertita.\nLeamos los deseos del día 12 y brindemos.\nTe elegiría todos los años."}
+];
+/* =========================================================== */
+
+const $ = s => document.querySelector(s);
+const KEY = "nuestro-diciembre-" + CONFIG.anio;
+const store = { get(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}} }, set(v){ try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){} } };
+let state = store.get(); state.abiertos = state.abiertos||{}; state.canjeados = state.canjeados||{};
+const preview = () => location.hash === "#prueba";
+
+const ICON = {
+  heart:'<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/>',
+  gift:'<path d="M3 10h18v4H3zM5 14h14v7H5z"/><path d="M11 10h2v11h-2zM12 9C9 9 6.5 8 7 5.8 7.6 3.6 10.5 5 12 9c1.5-4 4.4-5.4 5-3.2.5 2.2-2 3.2-5 3.2z"/>',
+  ball:'<circle cx="12" cy="14" r="7.5"/><path d="M10 4h4v3h-4z"/>',
+  star:'<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/>'
+};
+const SHAPES = ["heart","gift","ball","heart","star","gift","ball"];
+const COLORS = ["#f4a7bf","#d93a5b","#e98aa8","#c9456d","#f29bb0","#b8325a"];
+const ART = {
+  mensaje:'<svg class="art" viewBox="0 0 120 120"><rect x="14" y="30" width="92" height="64" rx="8" fill="#f4a7bf"/><path d="M14 38l46 32 46-32" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M60 64s-12-7-12-15c0-4 3-7 6.5-7 2.5 0 4 1.5 5.5 3.5 1.5-2 3-3.5 5.5-3.5 3.5 0 6.5 3 6.5 7 0 8-12 15-12 15z" fill="#d93a5b"/></svg>',
+  vale:'<svg class="art" viewBox="0 0 120 120"><rect x="16" y="34" width="88" height="52" rx="8" fill="#d93a5b"/><circle cx="16" cy="60" r="9" fill="#fff6f8"/><circle cx="104" cy="60" r="9" fill="#fff6f8"/><path d="M60 40v40" stroke="#fff6f8" stroke-width="3" stroke-dasharray="5 5"/><path d="M38 70s-10-6-10-13c0-3.5 2.6-6 5.6-6 2 0 3.3 1.3 4.4 3 1.1-1.7 2.4-3 4.4-3 3 0 5.6 2.5 5.6 6 0 7-10 13-10 13z" fill="#fff"/><path d="M70 52h22M70 60h18M70 68h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+  cancion:'<svg class="art" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#2a1430"/><circle cx="60" cy="60" r="44" fill="none" stroke="#4c2954" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="#4c2954" stroke-width="2"/><circle cx="60" cy="60" r="20" fill="#d93a5b"/><circle cx="60" cy="60" r="4" fill="#fff6f8"/><path d="M30 30a42 42 0 0 1 22-10" stroke="#ffffff44" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  reto:'<svg class="art" viewBox="0 0 120 120"><path d="M60 10l13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#f4c86a"/><path d="M47 60l9 9 18-20" fill="none" stroke="#2a1430" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const LOCK = '<svg class="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/></svg>';
+
+const unlockAt = d => new Date(CONFIG.anio, 11, d, 0, 0, 0);
+const isOpenable = d => preview() || Date.now() >= unlockAt(d).getTime();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function dur(ms){ const s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (d? d+"d ":"") + String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s"; }
+
+function render(){
+  const now = new Date();
+  const first = (new Date(CONFIG.anio,11,1).getDay()+6)%7;
+  $("#mes").textContent = "Diciembre " + CONFIG.anio;
+  $("#para").textContent = CONFIG.para;
+  let html = "";
+  for(let i=0;i<first;i++) html += '<div class="blank"></div>';
+  DIAS.forEach((_,i)=>{
+    const d=i+1, can=isOpenable(d), open=!!state.abiertos[d];
+    const today = now.getFullYear()===CONFIG.anio && now.getMonth()===11 && now.getDate()===d;
+    const cls = ["door", !can&&"locked", open&&"open", today&&!open&&"today"].filter(Boolean).join(" ");
+    const shape = SHAPES[i%SHAPES.length];
+    html += `<button class="${cls}" data-d="${d}" aria-label="Día ${d}${can?"":", bloqueado"}" style="--c:${COLORS[(i*5)%COLORS.length]}">
+      <span class="back">${ART[DIAS[i].tipo].replace('class="art"','')}</span>
+      <span class="front"><svg viewBox="0 0 24 24">${ICON[shape]}</svg><span class="n">${d}</span>${can?"":LOCK}</span></button>`;
+  });
+  $("#grid").innerHTML = html;
+  const n = Object.keys(state.abiertos).length;
+  $("#count").textContent = n + (n===1?" sorpresa abierta":" sorpresas abiertas") + " de 31";
+}
+
+function tick(){
+  const now = Date.now(); let label, target = null;
+  for(let d=1; d<=31; d++){ if(unlockAt(d).getTime() > now){ target=d; break; } }
+  if(preview()) label = 'Modo prueba: <b>todo abierto</b>';
+  else if(target===1) label = 'Empieza en <b>' + dur(unlockAt(1)-now) + '</b>';
+  else if(target) label = 'La próxima puertita en <b>' + dur(unlockAt(target)-now) + '</b>';
+  else label = '<b>¡Todas abiertas!</b>';
+  $("#next").innerHTML = label;
+  if(toastDay) $("#toast small").textContent = dur(unlockAt(toastDay)-now);
+}
+
+let toastDay = null, toastT;
+function toast(d){
+  const days = Math.ceil((unlockAt(d)-Date.now())/86400000);
+  toastDay = d;
+  $("#toast").innerHTML = `Faltan ${days} ${days===1?"día":"días"} para la ${d}<small></small>`;
+  $("#toast").classList.add("on"); tick();
+  clearTimeout(toastT); toastT = setTimeout(()=>{ $("#toast").classList.remove("on"); toastDay=null; }, 2600);
+}
+
+function show(d){
+  const s = DIAS[d-1], c = $("#card");
+  c.className = "card " + s.tipo;
+  let body = (s.foto ? `<img src="${esc(s.foto)}" alt="">` : ART[s.tipo]) +
+    `<div class="day">Día ${d}</div><h3>${esc(s.titulo)}</h3>` +
+    (s.cancion ? `<p><b>${esc(s.cancion)}</b></p>` : "") + `<p>${esc(s.texto)}</p>` +
+    `<div class="firma">${esc(CONFIG.firma)}</div><div class="btns">`;
+  if(s.link) body += `<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">Escuchar</a>`;
+  if(s.tipo==="vale") body += `<button class="btn ${state.canjeados[d]?"done":""}" id="canje">${state.canjeados[d]?"Canjeado":"Canjear"}</button>`;
+  body += `<button class="btn ghost" id="cerrar">Cerrar</button></div><button class="x" aria-label="Cerrar" id="x">×</button>`;
+  c.innerHTML = body;
+  $("#dlg").showModal();
+  $("#cerrar").onclick = $("#x").onclick = () => $("#dlg").close();
+  const cj = $("#canje");
+  if(cj) cj.onclick = () => { state.canjeados[d] = !state.canjeados[d]; store.set(state); cj.textContent = state.canjeados[d]?"Canjeado":"Canjear"; cj.classList.toggle("done", !!state.canjeados[d]); };
+}
+
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".door"); if(!b) return;
+  const d = +b.dataset.d;
+  if(!isOpenable(d)) return toast(d);
+  if(state.abiertos[d]) return show(d);
+  state.abiertos[d] = true; store.set(state);
+  b.classList.remove("today"); b.classList.add("open");
+  setTimeout(()=>{ show(d); render(); }, 550);
+});
+$("#dlg").addEventListener("click", e => { if(e.target.id==="dlg") $("#dlg").close(); });
+
+// luces y nieve
+{
+  const svg = $("#lights"), W = innerWidth, n = Math.max(8, Math.round(W/44)), cols = ["#f4c86a","#f4a7bf","#d93a5b","#fff6f8"];
+  let p = `<path d="M0 8 ${Array.from({length:n},(_,i)=>`Q ${(i+.5)*W/n} 30 ${(i+1)*W/n} 8`).join(" ")}" fill="none" stroke="#ffffff33" stroke-width="1.5"/>`;
+  for(let i=0;i<n;i++) p += `<circle cx="${(i+.5)*W/n}" cy="19.5" r="4.5" fill="${cols[i%4]}" opacity=".9"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} 46`); svg.innerHTML = p;
+  let seed = 7, rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  $("#snow").innerHTML = Array.from({length:34},()=>`<i style="left:${rnd()*100}%;animation-duration:${8+rnd()*10}s;animation-delay:-${rnd()*18}s;width:${3+rnd()*4}px;height:${3+rnd()*4}px"></i>`).join("");
+}
+
+addEventListener("hashchange", () => { render(); tick(); });
+render(); tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
