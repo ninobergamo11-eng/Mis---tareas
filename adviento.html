@@ -14,12 +14,12 @@
    COLOUR night plum ground, rose doors, cherry red accent, warm gold for today
    TYPE DM Serif Display + Nunito
    LAYOUT title and countdown on top, calendar beneath; same on phone, 7 columns shrink */
-:root{color-scheme:dark;--bg:#2a1430;--bg2:#3a1c40;--ink:#fbeef2;--soft:#d9b9c6;--rose:#f4a7bf;--rose2:#e98aa8;--red:#d93a5b;--gold:#f4c86a;--paper:#fff6f8;--paperink:#3a1c40;--line:#4c2954}
+:root{color-scheme:dark;--bg:#1e1433;--bg2:#2c1c48;--ink:#f3eefb;--soft:#c8bbe2;--rose:#c3a6f4;--rose2:#a98be9;--red:#7c3ad9;--gold:#f4c86a;--paper:#f9f6ff;--paperink:#2c1c48;--line:#3d2a5e}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1430}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1e1433}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#55285e 0,transparent 60%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#3f2c78 0,transparent 60%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
 .wrap{max-width:620px;margin:0 auto;padding-block:clamp(22px,4vw,48px) 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative;z-index:1}
 .lights{position:fixed;top:0;left:0;right:0;height:46px;pointer-events:none;z-index:0}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -37,10 +37,10 @@ h1 svg{width:.62em;height:.62em;vertical-align:.04em;margin-left:.12em;fill:var(
 .cal h2{margin:0 0 10px;text-align:center;font:400 22px/1.1 'DM Serif Display',serif;color:var(--red)}
 .wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.6vw,10px)}
 .wd{margin-bottom:6px}
-.wd span{text-align:center;font-size:13px;font-weight:800;color:#9a7a92}
+.wd span{text-align:center;font-size:13px;font-weight:800;color:#8a7aa6}
 .door{position:relative;aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;perspective:400px;font:inherit}
 .door .back,.door .front{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center}
-.door .back{background:#f2dce4;box-shadow:inset 0 2px 6px #0002}
+.door .back{background:#e5dcf2;box-shadow:inset 0 2px 6px #0002}
 .door .back svg{width:58%;height:58%}
 .door .front{transform-origin:left center;transition:transform .6s cubic-bezier(.3,.7,.3,1);background:var(--c,var(--rose));box-shadow:inset 0 -3px 0 #0002,inset 0 0 0 2px #ffffff55;color:#fff}
 .door .front svg{position:absolute;width:74%;height:74%;opacity:.28;fill:#fff}
@@ -59,9 +59,9 @@ h1 svg{width:.62em;height:.62em;vertical-align:.04em;margin-left:.12em;fill:var(
 .hint{text-align:center;color:var(--soft);font-size:14px;margin-top:18px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--paperink);padding:12px 20px;border-radius:14px;font-weight:800;box-shadow:0 10px 30px #0007;transition:.3s;pointer-events:none;z-index:9;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast small{display:block;font-weight:600;color:#8a6a82;font-variant-numeric:tabular-nums}
+.toast small{display:block;font-weight:600;color:#7a6a96;font-variant-numeric:tabular-nums}
 dialog{border:0;padding:0;background:transparent;max-height:calc(100svh - 32px);overflow:auto;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--paperink)}
-dialog::backdrop{background:#1a0a1fcc;backdrop-filter:blur(3px)}
+dialog::backdrop{background:#100a1fcc;backdrop-filter:blur(3px)}
 dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
 .card{background:var(--paper);border-radius:22px;padding:26px 24px 22px;position:relative;text-align:center}
@@ -77,9 +77,9 @@ dialog[open] .card{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
 .firma{font-family:'DM Serif Display',serif;font-size:19px;color:var(--red);margin-top:4px}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .btn{border:0;border-radius:999px;padding:12px 22px;font:800 15px Nunito,sans-serif;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.btn.ghost{background:#f0dbe3;color:var(--paperink)}
+.btn.ghost{background:#e4dbf0;color:var(--paperink)}
 .btn.done{background:#5c9a6b}
-.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;font-size:26px;color:#9a7a92;cursor:pointer}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;font-size:26px;color:#8a7aa6;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.snow,.door.today,.card.cancion .art{animation:none!important}.snow{display:none}dialog[open] .card{animation:none}}
 </style>
 </head>
@@ -119,21 +119,21 @@ const CONFIG = {
 const DIAS = [
   {"tipo": "mensaje", "titulo": "Arrancó diciembre", "foto": "fotos/01.jpg", "texto": "Te armé esto porque un regalo solo no alcanzaba.\nUna puertita por día, para que todos los días de diciembre sepas cuánto te amo."},
   {"tipo": "vale", "titulo": "Vale por una cena", "texto": "Elegís vos dónde, pago yo.\nY si querés postre pedí postre, no me mires a mí."},
-  {"tipo": "cancion", "titulo": "Esta me hace acordar a vos", "texto": "Cada vez que suena me acuerdo de vos. Ahora te toca a vos acordarte de mí.", "cancion": "Perfect – Ed Sheeran", "link": "https://open.spotify.com/search/Perfect%20Ed%20Sheeran"},
+  {"tipo": "cancion", "titulo": "Una canción para vos", "cancion": "Perfect – Ed Sheeran", "link": "https://open.spotify.com/search/Perfect%20Ed%20Sheeran"},
   {"tipo": "mensaje", "titulo": "Te elijo", "foto": "fotos/03.jpg", "texto": "Si tuviera que elegir de nuevo, te elegiría a vos.\nMil veces, sin dudarlo."},
   {"tipo": "vale", "titulo": "Vale por un masaje", "texto": "Media hora de masajes.\nSin decir \"ya está\" a los cinco minutos, prometido."},
   {"tipo": "vale", "titulo": "Vale por mimos", "texto": "Válido cualquier día y a cualquier hora. Aunque esté jugando, también."},
   {"tipo": "mensaje", "titulo": "Tus abrazos", "foto": "fotos/05.jpg", "texto": "Con vos aprendí que un abrazo puede ser un lugar.\nY es el único donde quiero estar."},
   {"tipo": "vale", "titulo": "Vale por una peli", "texto": "La que elijas vos, aunque ya la hayamos visto mil veces.\nLos pochoclos los pongo yo."},
   {"tipo": "mensaje", "titulo": "Desde que llegaste", "foto": "fotos/02.jpg", "texto": "Desde que llegaste todo es más lindo.\nHasta los días feos."},
-  {"tipo": "cancion", "titulo": "Para bailar mal", "texto": "Para bailarla juntos aunque ninguno de los dos sepa bailar.", "cancion": "Dancing in the Moonlight – Toploader", "link": "https://open.spotify.com/search/Dancing%20in%20the%20Moonlight%20Toploader"},
+  {"tipo": "cancion", "titulo": "Una canción para vos", "cancion": "Dancing in the Moonlight – Toploader", "link": "https://open.spotify.com/search/Dancing%20in%20the%20Moonlight%20Toploader"},
   {"tipo": "vale", "titulo": "Desayuno en la cama", "texto": "Te lo llevo yo.\nVos solo despertate, tarde si querés."},
   {"tipo": "mensaje", "titulo": "No te suelto", "texto": "No sé cómo hice para encontrarte,\npero no te pienso soltar nunca."},
   {"tipo": "mensaje", "titulo": "Cuando te miro", "foto": "fotos/08.jpg", "texto": "Cada vez que te miro me doy cuenta de la suerte que tengo."},
   {"tipo": "vale", "titulo": "Vale por un abrazo largo", "texto": "De esos que duran más de lo normal.\nNo vence nunca."},
   {"tipo": "mensaje", "titulo": "Mitad de diciembre", "foto": "fotos/09.jpg", "texto": "Vamos por la mitad de diciembre\ny yo sigo igual que el primer día: enamorado de vos."},
   {"tipo": "vale", "titulo": "Día que mandás vos", "texto": "Un día entero donde decidís todo.\nYo digo que sí a todo (o casi)."},
-  {"tipo": "cancion", "titulo": "Esta es para nosotros", "texto": "La letra dice lo que yo no sé decir bien.\nEscuchala con auriculares.", "cancion": "Until I Found You – Stephen Sanchez", "link": "https://open.spotify.com/search/Until%20I%20Found%20You%20Stephen%20Sanchez"},
+  {"tipo": "cancion", "titulo": "Una canción para vos", "cancion": "Until I Found You – Stephen Sanchez", "link": "https://open.spotify.com/search/Until%20I%20Found%20You%20Stephen%20Sanchez"},
   {"tipo": "vale", "titulo": "Vale por una merienda", "texto": "Vos elegís el lugar, yo pago.\nY si te sobra algo, me lo como yo."},
   {"tipo": "mensaje", "titulo": "Tu mano", "foto": "fotos/10.jpg", "texto": "Me encanta ir de la mano con vos.\nEs mi forma de decirle al mundo que soy tuyo."},
   {"tipo": "vale", "titulo": "Vale por un helado", "texto": "El sabor que quieras y el tamaño más grande.\nCon este calor nos lo merecemos."},
@@ -144,7 +144,7 @@ const DIAS = [
   {"tipo": "vale", "titulo": "¡Feliz Navidad!", "texto": "Este vale es por un regalo.\nReclamalo en persona, y con un beso."},
   {"tipo": "mensaje", "titulo": "En casa", "texto": "Podemos estar en cualquier lado.\nSi estás vos, me siento en casa."},
   {"tipo": "vale", "titulo": "Vale por una tarde sin celu", "texto": "Solo nosotros dos charlando.\nYo también lo dejo, lo juro."},
-  {"tipo": "cancion", "titulo": "Para el auto", "texto": "Para cantarla a los gritos la próxima vez que vayamos juntos en el auto. Desafinado vale.", "cancion": "Love Story – Taylor Swift", "link": "https://open.spotify.com/search/Love%20Story%20Taylor%20Swift"},
+  {"tipo": "cancion", "titulo": "Una canción para vos", "cancion": "Love Story – Taylor Swift", "link": "https://open.spotify.com/search/Love%20Story%20Taylor%20Swift"},
   {"tipo": "mensaje", "titulo": "Un deseo", "texto": "Si me dieran un solo deseo para el año que viene,\npediría seguir despertándome pensando en vos."},
   {"tipo": "mensaje", "titulo": "Gracias", "texto": "Gracias por existir,\ny por elegirme a mí entre todas las personas del mundo."},
   {"tipo": "mensaje", "titulo": "Por muchos diciembres más", "foto": "fotos/06.jpg", "texto": "Llegaste a la última puertita.\nSe termina diciembre, pero lo nuestro recién empieza.\nPor muchos diciembres más juntos. Te amo."}
@@ -164,12 +164,12 @@ const ICON = {
   star:'<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/>'
 };
 const SHAPES = ["heart","gift","ball","heart","star","gift","ball"];
-const COLORS = ["#f4a7bf","#d93a5b","#e98aa8","#c9456d","#f29bb0","#b8325a"];
+const COLORS = ["#c3a6f4","#7c3ad9","#a98be9","#9b55e0","#b89af2","#6a2fc0"];
 const ART = {
-  mensaje:'<svg class="art" viewBox="0 0 120 120"><rect x="14" y="30" width="92" height="64" rx="8" fill="#f4a7bf"/><path d="M14 38l46 32 46-32" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M60 64s-12-7-12-15c0-4 3-7 6.5-7 2.5 0 4 1.5 5.5 3.5 1.5-2 3-3.5 5.5-3.5 3.5 0 6.5 3 6.5 7 0 8-12 15-12 15z" fill="#d93a5b"/></svg>',
-  vale:'<svg class="art" viewBox="0 0 120 120"><rect x="16" y="34" width="88" height="52" rx="8" fill="#d93a5b"/><circle cx="16" cy="60" r="9" fill="#fff6f8"/><circle cx="104" cy="60" r="9" fill="#fff6f8"/><path d="M60 40v40" stroke="#fff6f8" stroke-width="3" stroke-dasharray="5 5"/><path d="M38 70s-10-6-10-13c0-3.5 2.6-6 5.6-6 2 0 3.3 1.3 4.4 3 1.1-1.7 2.4-3 4.4-3 3 0 5.6 2.5 5.6 6 0 7-10 13-10 13z" fill="#fff"/><path d="M70 52h22M70 60h18M70 68h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
-  cancion:'<svg class="art" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#2a1430"/><circle cx="60" cy="60" r="44" fill="none" stroke="#4c2954" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="#4c2954" stroke-width="2"/><circle cx="60" cy="60" r="20" fill="#d93a5b"/><circle cx="60" cy="60" r="4" fill="#fff6f8"/><path d="M30 30a42 42 0 0 1 22-10" stroke="#ffffff44" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
-  reto:'<svg class="art" viewBox="0 0 120 120"><path d="M60 10l13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#f4c86a"/><path d="M47 60l9 9 18-20" fill="none" stroke="#2a1430" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  mensaje:'<svg class="art" viewBox="0 0 120 120"><rect x="14" y="30" width="92" height="64" rx="8" fill="#c3a6f4"/><path d="M14 38l46 32 46-32" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M60 64s-12-7-12-15c0-4 3-7 6.5-7 2.5 0 4 1.5 5.5 3.5 1.5-2 3-3.5 5.5-3.5 3.5 0 6.5 3 6.5 7 0 8-12 15-12 15z" fill="#7c3ad9"/></svg>',
+  vale:'<svg class="art" viewBox="0 0 120 120"><rect x="16" y="34" width="88" height="52" rx="8" fill="#7c3ad9"/><circle cx="16" cy="60" r="9" fill="#f9f6ff"/><circle cx="104" cy="60" r="9" fill="#f9f6ff"/><path d="M60 40v40" stroke="#f9f6ff" stroke-width="3" stroke-dasharray="5 5"/><path d="M38 70s-10-6-10-13c0-3.5 2.6-6 5.6-6 2 0 3.3 1.3 4.4 3 1.1-1.7 2.4-3 4.4-3 3 0 5.6 2.5 5.6 6 0 7-10 13-10 13z" fill="#fff"/><path d="M70 52h22M70 60h18M70 68h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+  cancion:'<svg class="art" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#1e1433"/><circle cx="60" cy="60" r="44" fill="none" stroke="#3d2a5e" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="#3d2a5e" stroke-width="2"/><circle cx="60" cy="60" r="20" fill="#7c3ad9"/><circle cx="60" cy="60" r="4" fill="#f9f6ff"/><path d="M30 30a42 42 0 0 1 22-10" stroke="#ffffff44" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  reto:'<svg class="art" viewBox="0 0 120 120"><path d="M60 10l13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#f4c86a"/><path d="M47 60l9 9 18-20" fill="none" stroke="#1e1433" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const LOCK = '<svg class="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/></svg>';
 
@@ -225,7 +225,7 @@ function show(d){
   c.className = "card " + s.tipo;
   let body = (s.foto ? `<img src="${esc(s.foto)}" alt="">` : ART[s.tipo]) +
     `<div class="day">Día ${d}</div><h3>${esc(s.titulo)}</h3>` +
-    (s.cancion ? `<p><b>${esc(s.cancion)}</b></p>` : "") + `<p>${esc(s.texto)}</p>` +
+    (s.cancion ? `<p><b>${esc(s.cancion)}</b></p>` : "") + (s.texto ? `<p>${esc(s.texto)}</p>` : "") +
     `<div class="firma">${esc(CONFIG.firma)}</div><div class="btns">`;
   if(s.link) body += `<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">Escuchar</a>`;
   if(s.tipo==="vale") body += `<button class="btn ${state.canjeados[d]?"done":""}" id="canje">${state.canjeados[d]?"Canjeado":"Canjear"}</button>`;
@@ -250,7 +250,7 @@ $("#dlg").addEventListener("click", e => { if(e.target.id==="dlg") $("#dlg").clo
 
 // luces y nieve
 {
-  const svg = $("#lights"), W = innerWidth, n = Math.max(8, Math.round(W/44)), cols = ["#f4c86a","#f4a7bf","#d93a5b","#fff6f8"];
+  const svg = $("#lights"), W = innerWidth, n = Math.max(8, Math.round(W/44)), cols = ["#f4c86a","#c3a6f4","#7c3ad9","#f9f6ff"];
   let p = `<path d="M0 8 ${Array.from({length:n},(_,i)=>`Q ${(i+.5)*W/n} 30 ${(i+1)*W/n} 8`).join(" ")}" fill="none" stroke="#ffffff33" stroke-width="1.5"/>`;
   for(let i=0;i<n;i++) p += `<circle cx="${(i+.5)*W/n}" cy="19.5" r="4.5" fill="${cols[i%4]}" opacity=".9"/>`;
   svg.setAttribute("viewBox", `0 0 ${W} 46`); svg.innerHTML = p;
